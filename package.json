@@ -50,7 +50,7 @@
     "postcss-preset-env": "^11.6.3",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.2",
-    "sass": "^1.103.1",
+    "sass": "^1.108.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.65.0"
   }
