@@ -29,10 +29,10 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/noto-sans": "^5.3.0",
     "@iconify-json/mdi": "^1.2.3",
-    "astro": "^7.4.12",
+    "astro": "^7.4.13",
     "astro-icon": "^1.2.0"
   },
   "devDependencies": {
