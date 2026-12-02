@@ -48,7 +48,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "postcss-custom-media": "^12.0.4",
     "postcss-preset-env": "^11.6.3",
-    "prettier": "^3.9.9",
+    "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
