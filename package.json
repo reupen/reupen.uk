@@ -38,7 +38,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.61.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.1",
     "astro-compress": "^2.4.4",
     "cssnano": "^9.9.0",
