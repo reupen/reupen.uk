@@ -67,7 +67,7 @@ export default defineConfig({
   snapshotPathTemplate:
     "{testDir}/__screenshots__/{testFilePath}/{arg}--{projectName}{ext}",
   webServer: {
-    command: "npm run preview",
+    command: "pnpm exec -- astro preview --ignore-lock",
     port: 4321,
   },
 })

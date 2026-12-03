@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - test/*
 
 jobs:
   lint:
@@ -16,23 +17,20 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
 
       - name: Install Node.js dependencies
-        run: npm ci
+        run: pnpm ci
 
       - name: Check formatting
-        run: npm run format:check
+        run: pnpm run format:check
 
       - name: Run Astro check
-        run: npm run check
+        run: pnpm run check
 
       - name: Lint
-        run: npm run lint
+        run: pnpm run lint
 
   build-site:
     name: Build site
@@ -41,18 +39,15 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
 
       - name: Install Node.js dependencies
-        run: npm ci
+        run: pnpm ci
 
       - name: Build site
         run: |
-          npm run build
+          pnpm run build
           tar -czvf /tmp/site.tar.gz dist/
 
       - name: Upload artefact
@@ -71,6 +66,9 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+
       - id: get-version
         name: Get Playwright version
         run: |
@@ -88,14 +86,11 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
 
       - name: Install Node.js dependencies
-        run: npm ci
+        run: pnpm ci
 
       - name: Download built site
         uses: actions/download-artifact@v8
@@ -107,7 +102,7 @@ jobs:
         run: tar -xzf /tmp/site.tar.gz
 
       - name: Run e2e tests
-        run: npm exec --no -- playwright test
+        run: pnpm exec -- playwright test
         env:
           HOME: /root
 
